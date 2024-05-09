@@ -8,7 +8,7 @@ Enhancements have 5 used types.
 2: Weapon - Used
 3: Ability - Used
 4: Misc - Used
-5: Hide - Unused 
+5: Hide - Used (Used by unlocks)
 
 ![Enhancement Types](https://github.com/DarkTerraYT/EnhancementMonkey/blob/master/docs/EnhancementType.png)
 
