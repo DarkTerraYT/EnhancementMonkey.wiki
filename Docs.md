@@ -35,11 +35,78 @@ Modify type makes it so the enhancement will modify different things. There are 
 2: Weapon - Used -> Use to modify new weapons or if you want to modify certain projectiles
 3: Projectile - Used -> Modify projectiles with damage models that are added
 4: WeaponAndProjectile - Used -> Both Weapon and Projectile in one
-### !if you have it so that it modifies new weapons or projectiles make sure you use ModifyProjectile/ModifyWeapon
+
+![WARNING](https://github.com/DarkTerraYT/EnhancementMonkey/blob/master/docs/WarningSignSmall.png)
+
+If you have it so that it modifies new weapons or projectiles make sure you use ModifyProjectile/ModifyWeapon
 
 # `namespace EnhancementMonkey.Api.Enhancements`
 Has every enhancement from the base mod.
 
-```cs
-public abstract class ModEnhancement : ModContent
-```
+## `public abstract class ModEnhancement : ModContent`
+ModEnhancement is the base class that every enhancement derives from. 
+
+### Mod Enhancement Abstract Properties
+Icon -> Icon to show in the enhancement's submenu
+BaseCost -> How much it costs when it's first bought
+EnhancementLevel -> Which level this enhancement is (see more [here](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Docs/#enhancement-level))
+EnhancementGroup -> Which submenu to put it in
+ModifyType -> What it modifies
+
+### Mod Enhancement Optional Overrides 
+All properties have default values
+
+Description -> Description shown in the submenu
+
+EnhancementName -> Name shown in the submenu
+
+Background -> Enhancement Background shown in the submenu
+
+Max -> Max amount of this enhancement that can be bought, if 0 unlimited can be bought
+
+CostMultiplier -> How much more it costs after it's bought (+ BaseCost * CostMultiplier)
+
+Priority -> Order in which it's loaded, if the same between multiple will use arbitrary ordering
+
+LockedByDefault -> If locked by default, will not show up in the menu. Use if unlocked by another enhancement.
+
+Methods:
+ApplyEnhancement(Tower) -> Applies this enhancement to the given tower
+
+Apply(AttackModel) -> Use this when adding new weapons. This will apply to every weapon model in the attack model
+
+Apply(WeaponModel) -> Use this when adding new weapons. This will apply to this weapon model.
+
+ModifyOther() -> Use to modify anything that isn't supplied by default
+
+ModifyTower(Tower) -> Use to modify a Tower, to modify a tower model get it from the root model and duplicate it then update the root model to it when you're done
+
+ModifyTower(TowerModel) -> Use to modify only a tower model. If you use this with ModifyTower(Tower) too, make sure to put `ModifyTower(towerModel);` in the it.
+
+ModifyWeapon(WeaponModel) -> Use to modify new weapons when they're added, or to modify every projectile descendent.
+
+ModifyProjectile(ProjectileModel) -> Use to modify new projectiles with a DamageMode.
+
+OnLock -> Do stuff when the enhancement is locked
+
+## `public abstract class WeaponEnhancement : ModEnhancement`
+Makes it quicker to make enhancements that add weapons
+Automatically sets ModifyType to Tower and EnhancementGroup to weapon.
+### WeaponEnhancement Abstract Properties
+All of [ModEnhancement](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Docs/#public-abstract-class-modenhancement--modcontent)'s abstract properties except for ModifyType and EnhancementGroup.
+towerID -> which tower to take the attack model from
+
+### WeaponEnhancement Optional Overrides
+All of[ModEnhancement](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Docs/#public-abstract-class-modenhancement--modcontent)'s Optional Overrides
+index -> index of the attack model
+
+## `public abstract class ProgressionModEnhancement : ModEnhancement`
+[ProgressionModEnhancement<T>](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Docs/#public-abstract-class-progressionmodenhancementt--progressionmodenhancement-where-t--modenhancement) without the generics.
+
+### ProgressionModEnhancement Abstract Properties
+EnhancementToUnlock - Which ModEnhancement to unlock when locked
+
+## `public abstract class ProgressionModEnhancement<T> : ProgressionModEnhancement where T : ModEnhancement`
+Makes it so that your enhancement unlocks another enhancement when it locks (make sure the enhancement you're unlocking has LockedByDefault set to true)
+
+Set T to the ModEnhancement to unlock after this one is locked.
