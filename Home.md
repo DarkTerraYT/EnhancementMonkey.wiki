@@ -7,4 +7,5 @@ Come back when the mod is out!
 
 ## For Modders:
 [Creating Custom Enhancements](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Creating-Custom-Enhancements/)
+
 [Documentation](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Docs)
