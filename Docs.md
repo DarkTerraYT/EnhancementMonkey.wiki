@@ -25,7 +25,7 @@ if you use hidden it will be seen if Show Hidden Enhancements is turned on, unli
 
 ## Modify Type
 Modify type makes it so the enhancement will modify different things. There are currently 6 types.
--1: Unlock - Used -> Used only for enhancements that unlock other enhancements, if you set it to this it'll will load as long as it's level is unlocked
+-1: Unlock - Used -> Used only for enhancements that unlock enhancement levels, if you only want ModifyOther please use Other.
 0: Other - Used -> Use to not run any of the other modify methods
 1: Tower - Used -> Use to run ModifyTower (will run on any enhancement that is greater than other)
 2: Weapon - Used -> Use to modify new weapons or if you want to modify certain projectiles
