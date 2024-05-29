@@ -1,10 +1,8 @@
 # Requirements
-Some sort of IDE (I use Microsoft Visual Studio as it's a great one and it's free but any works
-A mod for BTD6 & BTD6 Modding Knowledge, if you don't know how to create mods you can look at [The BTD Mod Helper Wiki](https://gurrenm3.github.io/BTD-Mod-Helper/wiki/Home) or [my series on modding BTD6](https://www.youtube.com/watch?v=G09bGRxPaNg&list=PLHtIkqHim9TS6d2e7ECxGOoEaCXWZQCGS).
+Some sort of IDE (I use Microsoft Visual Studio as it's a great one and it's free but any works)
+BTD6 Mod Helper & BTD6 Modding Knowledge, if you don't know how to create mods you can look at [The BTD Mod Helper Wiki](https://gurrenm3.github.io/BTD-Mod-Helper/wiki/Home) or [my series on modding BTD6](https://www.youtube.com/watch?v=G09bGRxPaNg&list=PLHtIkqHim9TS6d2e7ECxGOoEaCXWZQCGS).
 
 ## Adding Enhancement Monkey as a reference
-
-
 
 First you're going to need to add Enhancement Monkey as a reference in your project. The easiest and quickest way is to add this to your csproj (UNDER where you import `btd6.targets`)
 ```xml
@@ -15,11 +13,36 @@ First you're going to need to add Enhancement Monkey as a reference in your proj
 	</ItemGroup>
 ```
 
-If EnhancementMonkey is an optional dependency add 
+If EnhancementMonkey is an optional dependency add this to your `BloonsTD6Mod` file above the namespace.
 ```csharp
 [assembly: MelonOptionalDependencies("EnhancementMonkey")]
 ``` 
-to your `BloonsTD6Mod` file.
+
+<details>
+<summary>Optional Dependency Example</summary>
+
+```csharp
+using MelonLoader;
+using BTD_Mod_Helper;
+using ModNamespace;
+
+[assembly: MelonInfo(typeof(ModNamespace.Mod), ModHelperData.Name, ModHelperData.Version, ModHelperData.RepoOwner)]
+[assembly: MelonGame("Ninja Kiwi", "BloonsTD6")]
+[assembly: MelonOptionalDependencies("EnhancementMonkey")]
+
+namespace ModNamespace;
+
+public class Mod : BloonsTD6Mod
+{
+    public override void OnApplicationStart()
+    {
+        ModHelper.Log<Mod>("Mod Loaded!");
+    }
+}
+```
+
+</details>
+
 Otherwise add `public const string Dependencies = "DarkTerraYT/EnhancementMonkey";` to your `ModHelperData` Class.
 
 <details>
