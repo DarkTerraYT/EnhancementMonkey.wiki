@@ -13,10 +13,29 @@ First you're going to need to add Enhancement Monkey as a reference in your proj
 	</ItemGroup>
 ```
 
-If EnhancementMonkey is an optional dependency add this to your `BloonsTD6Mod` file above the namespace.
+If you're adding content for a mod that is optional, then add this to your `BloonsTD6Mod` file above the namespace. 
 ```csharp
-[assembly: MelonOptionalDependencies("EnhancementMonkey")]
+[assembly: MelonOptionalDependencies("ModDllName1", "ModDllName2"...)]
 ``` 
+
+If you do add any optional dependencies, make sure to override `ModID` in your enhancement and set it to the mod's ID
+
+<details>
+<summary>Getting Mod IDs</summary>
+
+All you need to do is put this code into your BloonsTD6Mod class.
+
+```csharp
+    public override void OnTitleScreen()
+    {
+        foreach(var bloonsMod in ModHelper.Mods) 
+        {
+            ModHelper.Msg<Mod>(bloonsMod.IDPrefix);
+        }
+    }
+```
+
+</details>
 
 <details>
 <summary>Optional Dependency Example</summary>
