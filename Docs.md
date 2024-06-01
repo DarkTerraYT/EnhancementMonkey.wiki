@@ -1,4 +1,4 @@
-If you want to get straight to go to [Creating Mod Enhancements](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Creating-Custom-Enhancements/)
+If you want to get straight into making enhancements go to [Creating Mod Enhancements](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Creating-Custom-Enhancements/)
 
 **_OUTDATED!_**
 
