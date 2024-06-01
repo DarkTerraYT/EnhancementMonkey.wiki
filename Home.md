@@ -1,6 +1,4 @@
-# Welcome to the Enhancement Monkey wiki!
-
-Currently, the mod is not released, but most of the back end is done. So this wiki can be written. 
+# Welcome to the Enhancement Monkey wiki! 
 
 ## For Players:
 
