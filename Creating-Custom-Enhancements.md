@@ -13,12 +13,12 @@ First you're going to need to add Enhancement Monkey as a reference in your proj
 	</ItemGroup>
 ```
 
-If you're adding content for a mod that is optional, then add this to your `BloonsTD6Mod` file above the namespace. 
+If you're adding content from a mod that is optional, then add this to your `BloonsTD6Mod` file above the namespace. 
 ```csharp
 [assembly: MelonOptionalDependencies("ModDllName1", "ModDllName2"...)]
 ``` 
 
-If you do add any optional dependencies, make sure to override `ModID` in your enhancement and set it to the mod's ID
+If you do add any optional dependencies, make sure to override `ModID` in your enhancement and set it to the mod's ID. Please know you cannot set EnhancementMonkey as the ModID to stop it from loading if EnhancementMonkey isn't present.
 
 <details>
 <summary>Getting Mod IDs</summary>
@@ -47,7 +47,7 @@ using ModNamespace;
 
 [assembly: MelonInfo(typeof(ModNamespace.Mod), ModHelperData.Name, ModHelperData.Version, ModHelperData.RepoOwner)]
 [assembly: MelonGame("Ninja Kiwi", "BloonsTD6")]
-[assembly: MelonOptionalDependencies("EnhancementMonkey")]
+[assembly: MelonOptionalDependencies("CardMonkey")]
 
 namespace ModNamespace;
 
@@ -58,11 +58,33 @@ public class Mod : BloonsTD6Mod
         ModHelper.Log<Mod>("Mod Loaded!");
     }
 }
+
+internal class Card : ModEnhancement
+{
+    public override string Icon => GetSpriteReference<CardMonkeyMod>("CutTheDeck-Icon").GUID;
+
+    public override string? ModID => "CardMonkey"; // ModID here prevents this enhancement from loading if Card Monkey is not present.
+
+    public override int BaseCost => 210;
+
+    public override EnhancementType EnhancementGroup => EnhancementType.Weapon;
+
+    public override ModifyType Modifies => ModifyType.Tower;
+
+    protected override void ModifyTower(TowerModel towerModel)
+    {
+        AttackModel atck = GetTowerModel<CardMonkey.CardMonkey>().GetAttackModel();
+        atck.range = towerModel.range;
+
+        towerModel.AddBehavior(atck);
+    }
+}
+
 ```
 
 </details>
 
-Otherwise add `public const string Dependencies = "DarkTerraYT/EnhancementMonkey";` to your `ModHelperData` Class.
+Be sure to add `public const string Dependencies = "DarkTerraYT/EnhancementMonkey";` to your `ModHelperData` Class.
 
 <details>
 <summary>ModHelperData Example</summary>
@@ -79,7 +101,7 @@ public static class ModHelperData
     public const string RepoOwner = ""; // TODO add your github username hero, also in the download url in README.md
     public const string RepoName = ""; // TODO add your repo name here, also in the download url in README.md
 
-    public const string Dependencies = "DarkTerraYT/EnhancementMonkey"; // Dependency line
+    public const string Dependencies = "DarkTerraYT/EnhancementMonkey"; // Lets Mod Helper know that your mod requires EnhancementMonkey
 }
 ```
 
