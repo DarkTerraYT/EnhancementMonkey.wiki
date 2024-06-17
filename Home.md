@@ -2,7 +2,7 @@
 
 ## For Players:
 
-Nothing Yet!
+Nothing for now!
 
 ## For Modders:
 [Creating Custom Enhancements](https://github.com/DarkTerraYT/EnhancementMonkey/wiki/Creating-Custom-Enhancements/)
